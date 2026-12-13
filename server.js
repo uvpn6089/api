@@ -1,8 +1,13 @@
 const express = require("express");
+const cors = require("cors");
+
 const app = express();
 
 // Use Render's assigned PORT or default to 3000 locally
 const PORT = process.env.PORT || 3000;
+
+// Allow browser requests from any origin (or replace with specific URLs for stricter access)
+app.use(cors());
 
 const users = [
   { id: 1, name: "Aarav Sharma", email: "aarav.sharma@example.com", hobby: "Photography" },
